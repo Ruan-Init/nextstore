@@ -2,15 +2,17 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6">
-      <p className="text-6xl font-bold text-indigo-600">404</p>
-      <h1 className="mt-4 text-3xl font-bold">Page not found</h1>
-      <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+    <div className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
+      <p className="bg-gradient-to-b from-copper-bright to-copper-deep bg-clip-text font-display text-7xl font-bold text-transparent">
+        404
+      </p>
+      <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-cream">Page not found</h1>
+      <p className="mt-3 text-sand">
         The page you&apos;re looking for doesn&apos;t exist or was moved.
       </p>
       <Link
         href="/"
-        className="mt-8 inline-block rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+        className="btn-copper mt-9 inline-block rounded-lg px-6 py-3 text-sm font-semibold"
       >
         Back to the store
       </Link>

@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Warm noir surfaces */
+  --color-ink: #0d0a08;
+  --color-coal: #14100c;
+  --color-surface: #1c1611;
+  --color-raised: #262017;
+  --color-line: #32281d;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Warm neutrals for text */
+  --color-cream: #f4eee3;
+  --color-sand: #b6ab97;
+  --color-faint: #857a68;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Copper / amber accent */
+  --color-copper: #d08c3e;
+  --color-copper-bright: #eab676;
+  --color-copper-deep: #9a5f1e;
+
+  /* Success */
+  --color-moss: #9dbb7f;
+  --color-moss-deep: #3f6212;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(
+      1100px 480px at 85% -10%,
+      rgb(208 140 62 / 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 420px at -10% 0%,
+      rgb(208 140 62 / 0.06),
+      transparent 55%
+    );
+  background-attachment: fixed;
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-copper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 2px;
+}
+
+/* Slim warm scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 8px;
+  border: 2px solid var(--color-ink);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  /* Hero panel: deep warm gradient with a copper glow in the corner */
+  .hero-panel {
+    background:
+      radial-gradient(
+        620px 320px at 88% -10%,
+        rgb(208 140 62 / 0.28),
+        transparent 62%
+      ),
+      radial-gradient(
+        420px 260px at 4% 110%,
+        rgb(154 95 30 / 0.18),
+        transparent 60%
+      ),
+      linear-gradient(135deg, #241b11 0%, #171208 55%, #120e08 100%);
+  }
+
+  /* Primary copper button */
+  .btn-copper {
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-copper-bright),
+      var(--color-copper)
+    );
+    color: var(--color-ink);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 6px 18px rgb(208 140 62 / 0.22);
+    transition:
+      filter 150ms ease,
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .btn-copper:hover {
+    filter: brightness(1.08);
+  }
+  .btn-copper:active {
+    transform: scale(0.98);
+  }
+  .btn-copper:disabled {
+    background-image: none;
+    background-color: var(--color-raised);
+    color: var(--color-faint);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* Dark form fields */
+  .field-dark {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-coal);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-cream);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  }
+  .field-dark::placeholder {
+    color: var(--color-faint);
+  }
+  .field-dark:focus {
+    border-color: var(--color-copper);
+    outline: none;
+    box-shadow: 0 0 0 1px var(--color-copper);
+  }
 }

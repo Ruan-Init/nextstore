@@ -22,6 +22,10 @@ export default function AddToCartButton({
     window.setTimeout(() => setAdded(false), 1500);
   };
 
+  const addedClass = added
+    ? "bg-moss-deep text-cream shadow-none"
+    : "btn-copper";
+
   return (
     <button
       type="button"
@@ -29,8 +33,8 @@ export default function AddToCartButton({
       disabled={product.stock === 0}
       className={
         compact
-          ? "rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-zinc-400"
-          : "w-full rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-zinc-400 sm:w-auto"
+          ? `rounded-lg px-3 py-2 text-sm font-semibold transition ${addedClass}`
+          : `w-full rounded-lg px-4 py-3 text-sm font-semibold transition sm:w-auto ${addedClass}`
       }
     >
       {product.stock === 0 ? "Out of stock" : added ? "Added ✓" : "Add to cart"}

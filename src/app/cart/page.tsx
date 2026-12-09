@@ -18,22 +18,22 @@ export default function CartPage() {
   if (!hydrated) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold">Your cart</h1>
-        <p className="mt-4 text-zinc-600 dark:text-zinc-400">Loading…</p>
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-cream">Your cart</h1>
+        <p className="mt-4 text-sand">Loading…</p>
       </div>
     );
   }
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold">Your cart is empty</h1>
-        <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+      <div className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-cream">Your cart is empty</h1>
+        <p className="mt-3 text-sand">
           Looks like you haven&apos;t added anything yet.
         </p>
         <Link
           href="/"
-          className="mt-6 inline-block rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="btn-copper mt-8 inline-block rounded-lg px-6 py-3 text-sm font-semibold"
         >
           Browse products
         </Link>
@@ -43,21 +43,25 @@ export default function CartPage() {
 
   const shipping =
     subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const shippingProgress = Math.min(
+    100,
+    Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100),
+  );
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold">Your cart</h1>
+      <h1 className="font-display text-4xl font-semibold tracking-tight text-cream">Your cart</h1>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_360px]">
         <ul className="space-y-4">
           {items.map(({ product, quantity }) => (
             <li
               key={product.id}
-              className="flex gap-4 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+              className="flex gap-4 rounded-2xl border border-line bg-surface p-4 shadow-[0_2px_16px_rgb(0_0_0/0.3)]"
             >
               <Link
                 href={`/products/${product.slug}`}
-                className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800"
+                className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-coal"
               >
                 <Image
                   src={product.image}
@@ -71,19 +75,19 @@ export default function CartPage() {
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     href={`/products/${product.slug}`}
-                    className="font-semibold text-zinc-900 hover:text-indigo-600 dark:text-white dark:hover:text-indigo-400"
+                    className="font-display text-lg font-semibold leading-snug text-cream transition hover:text-copper-bright"
                   >
                     {product.name}
                   </Link>
-                  <p className="font-bold text-zinc-900 dark:text-white">
+                  <p className="font-display text-lg font-semibold text-cream">
                     {formatPrice(product.price * quantity)}
                   </p>
                 </div>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="text-sm text-sand">
                   {formatPrice(product.price)} each
                 </p>
                 <div className="mt-auto flex items-center justify-between pt-3">
-                  <label className="flex items-center gap-2 text-sm">
+                  <label className="flex items-center gap-2 text-sm text-sand">
                     Qty
                     <input
                       type="number"
@@ -96,14 +100,14 @@ export default function CartPage() {
                           Number(event.target.value),
                         )
                       }
-                      className="w-16 rounded-md border border-zinc-300 px-2 py-1 text-center dark:border-zinc-700 dark:bg-zinc-800"
+                      className="w-16 rounded-lg border border-line bg-coal px-2 py-1.5 text-center text-sm text-cream focus:border-copper focus:outline-none focus:ring-1 focus:ring-copper"
                       aria-label={`Quantity of ${product.name}`}
                     />
                   </label>
                   <button
                     type="button"
                     onClick={() => removeItem(product.id)}
-                    className="text-sm font-medium text-red-600 hover:text-red-800 dark:text-red-400"
+                    className="text-sm font-medium text-red-400 transition hover:text-red-300"
                   >
                     Remove
                   </button>
@@ -113,39 +117,58 @@ export default function CartPage() {
           ))}
         </ul>
 
-        <aside className="h-fit rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
-          <h2 className="text-lg font-bold">Order summary</h2>
-          <dl className="mt-4 space-y-2 text-sm">
+        <aside className="h-fit rounded-2xl border border-line bg-surface p-6 shadow-[0_2px_16px_rgb(0_0_0/0.3)]">
+          <h2 className="font-display text-xl font-semibold text-cream">Order summary</h2>
+          <dl className="mt-5 space-y-2.5 text-sm">
             <div className="flex justify-between">
-              <dt className="text-zinc-600 dark:text-zinc-400">Subtotal</dt>
-              <dd className="font-medium">{formatPrice(subtotal)}</dd>
+              <dt className="text-sand">Subtotal</dt>
+              <dd className="font-medium text-cream">{formatPrice(subtotal)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-zinc-600 dark:text-zinc-400">Shipping</dt>
-              <dd className="font-medium">
+              <dt className="text-sand">Shipping</dt>
+              <dd className="font-medium text-cream">
                 {shipping === 0 ? "Free" : formatPrice(shipping)}
               </dd>
             </div>
-            <div className="flex justify-between border-t border-zinc-200 pt-2 text-base font-bold dark:border-zinc-700">
-              <dt>Total</dt>
-              <dd>{formatPrice(subtotal + shipping)}</dd>
+            <div className="flex justify-between border-t border-line pt-3 text-base font-bold">
+              <dt className="text-cream">Total</dt>
+              <dd className="font-display text-lg text-cream">{formatPrice(subtotal + shipping)}</dd>
             </div>
           </dl>
-          {subtotal < FREE_SHIPPING_THRESHOLD && (
-            <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-              Add {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} more for
-              free shipping.
-            </p>
-          )}
+          <div className="mt-5">
+            <div
+              className="h-1.5 overflow-hidden rounded-full bg-raised"
+              role="progressbar"
+              aria-valuenow={shippingProgress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Progress toward free shipping"
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-copper-deep to-copper-bright transition-all duration-500"
+                style={{ width: `${shippingProgress}%` }}
+              />
+            </div>
+            {subtotal < FREE_SHIPPING_THRESHOLD ? (
+              <p className="mt-2.5 text-xs text-sand">
+                Add {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} more for
+                free shipping.
+              </p>
+            ) : (
+              <p className="mt-2.5 text-xs font-medium text-moss">
+                You&apos;ve unlocked free shipping.
+              </p>
+            )}
+          </div>
           <Link
             href="/checkout"
-            className="mt-6 block rounded-lg bg-indigo-600 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-indigo-700"
+            className="btn-copper mt-6 block rounded-lg px-4 py-3 text-center text-sm font-semibold"
           >
             Proceed to checkout
           </Link>
           <Link
             href="/"
-            className="mt-3 block text-center text-sm font-medium text-indigo-600 hover:text-indigo-800 dark:text-indigo-400"
+            className="mt-3 block text-center text-sm font-medium text-copper-bright transition hover:text-copper"
           >
             Continue shopping
           </Link>

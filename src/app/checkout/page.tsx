@@ -9,8 +9,7 @@ import { formatPrice } from "@/lib/format";
 const FREE_SHIPPING_THRESHOLD = 50;
 const SHIPPING_FEE = 9.99;
 
-const inputClass =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-sm text-zinc-900 shadow-sm placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white";
+const inputClass = "field-dark";
 
 export default function CheckoutPage() {
   const items = useCartStore((state) => state.items);
@@ -44,22 +43,22 @@ export default function CheckoutPage() {
   if (!hydrated) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold">Checkout</h1>
-        <p className="mt-4 text-zinc-600 dark:text-zinc-400">Loading…</p>
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-cream">Checkout</h1>
+        <p className="mt-4 text-sand">Loading…</p>
       </div>
     );
   }
 
   if (orderNumber) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl text-green-700 dark:bg-green-900 dark:text-green-200">
+      <div className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-moss/15 text-3xl text-moss ring-1 ring-moss/40">
           ✓
         </div>
-        <h1 className="mt-6 text-3xl font-bold">Order placed — thank you!</h1>
-        <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+        <h1 className="mt-7 font-display text-4xl font-semibold tracking-tight text-cream">Order placed — thank you!</h1>
+        <p className="mt-3 leading-relaxed text-sand">
           Your demo order number is{" "}
-          <span className="font-semibold text-zinc-900 dark:text-white">
+          <span className="font-semibold text-cream">
             {orderNumber}
           </span>
           . No payment was processed and no real order was created — this is
@@ -67,7 +66,7 @@ export default function CheckoutPage() {
         </p>
         <Link
           href="/"
-          className="mt-8 inline-block rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="btn-copper mt-9 inline-block rounded-lg px-6 py-3 text-sm font-semibold"
         >
           Back to the store
         </Link>
@@ -77,14 +76,14 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold">Nothing to check out</h1>
-        <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+      <div className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-cream">Nothing to check out</h1>
+        <p className="mt-3 text-sand">
           Your cart is empty. Add a product first.
         </p>
         <Link
           href="/"
-          className="mt-6 inline-block rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="btn-copper mt-8 inline-block rounded-lg px-6 py-3 text-sm font-semibold"
         >
           Browse products
         </Link>
@@ -94,8 +93,8 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold">Checkout</h1>
-      <p className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+      <h1 className="font-display text-4xl font-semibold tracking-tight text-cream">Checkout</h1>
+      <p className="mt-4 rounded-xl border border-copper/40 bg-copper/10 px-4 py-3 text-sm leading-relaxed text-copper-bright">
         <strong>Demo checkout:</strong> no real payment is processed. Do not
         enter real card details — the card fields below are placeholders and
         are never submitted anywhere.
@@ -104,7 +103,7 @@ export default function CheckoutPage() {
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_360px]">
         <form onSubmit={handleSubmit} className="space-y-6" noValidate>
           <section>
-            <h2 className="mb-4 text-lg font-bold">Shipping information</h2>
+            <h2 className="mb-4 font-display text-xl font-semibold text-cream">Shipping information</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="mb-1 block text-sm font-medium">
@@ -140,8 +139,8 @@ export default function CheckoutPage() {
           </section>
 
           <section>
-            <h2 className="mb-4 text-lg font-bold">
-              Payment <span className="text-sm font-normal text-zinc-500">(demo only)</span>
+            <h2 className="mb-4 font-display text-xl font-semibold text-cream">
+              Payment <span className="font-sans text-sm font-normal text-faint">(demo only)</span>
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
@@ -166,53 +165,53 @@ export default function CheckoutPage() {
           </section>
 
           {formError && (
-            <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+            <p role="alert" className="rounded-xl border border-red-900/60 bg-red-950/50 px-4 py-3 text-sm text-red-300">
               {formError}
             </p>
           )}
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700 sm:w-auto"
+            className="btn-copper w-full rounded-lg px-4 py-3 text-sm font-semibold sm:w-auto"
           >
             Place demo order — {formatPrice(total)}
           </button>
         </form>
 
-        <aside className="h-fit rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
-          <h2 className="text-lg font-bold">Order summary</h2>
-          <ul className="mt-4 space-y-3">
+        <aside className="h-fit rounded-2xl border border-line bg-surface p-6 shadow-[0_2px_16px_rgb(0_0_0/0.3)]">
+          <h2 className="font-display text-xl font-semibold text-cream">Order summary</h2>
+          <ul className="mt-5 space-y-3">
             {items.map(({ product, quantity }) => (
               <li key={product.id} className="flex items-center gap-3">
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-zinc-100 dark:bg-zinc-800">
+                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-coal">
                   <Image src={product.image} alt="" fill sizes="48px" className="object-cover" />
                 </span>
                 <span className="min-w-0 flex-1 text-sm">
-                  <span className="block truncate font-medium">{product.name}</span>
-                  <span className="text-zinc-500 dark:text-zinc-400">
+                  <span className="block truncate font-medium text-cream">{product.name}</span>
+                  <span className="text-sand">
                     × {quantity}
                   </span>
                 </span>
-                <span className="text-sm font-medium">
+                <span className="text-sm font-medium text-cream">
                   {formatPrice(product.price * quantity)}
                 </span>
               </li>
             ))}
           </ul>
-          <dl className="mt-4 space-y-2 border-t border-zinc-200 pt-4 text-sm dark:border-zinc-700">
+          <dl className="mt-5 space-y-2.5 border-t border-line pt-5 text-sm">
             <div className="flex justify-between">
-              <dt className="text-zinc-600 dark:text-zinc-400">Subtotal</dt>
-              <dd className="font-medium">{formatPrice(subtotal)}</dd>
+              <dt className="text-sand">Subtotal</dt>
+              <dd className="font-medium text-cream">{formatPrice(subtotal)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-zinc-600 dark:text-zinc-400">Shipping</dt>
-              <dd className="font-medium">
+              <dt className="text-sand">Shipping</dt>
+              <dd className="font-medium text-cream">
                 {shipping === 0 ? "Free" : formatPrice(shipping)}
               </dd>
             </div>
             <div className="flex justify-between text-base font-bold">
-              <dt>Total</dt>
-              <dd>{formatPrice(total)}</dd>
+              <dt className="text-cream">Total</dt>
+              <dd className="font-display text-lg text-cream">{formatPrice(total)}</dd>
             </div>
           </dl>
         </aside>

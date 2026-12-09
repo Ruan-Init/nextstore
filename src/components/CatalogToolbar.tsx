@@ -43,11 +43,10 @@ export default function CatalogToolbar() {
     updateParams({ q: query.trim() || null });
   };
 
-  const selectClass =
-    "rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white";
+  const selectClass = "field-dark w-auto pr-8";
 
   return (
-    <div className="mb-8 space-y-4">
+    <div className="mb-10 space-y-4">
       <form onSubmit={handleSearch} className="flex gap-2" role="search">
         <input
           type="search"
@@ -55,11 +54,11 @@ export default function CatalogToolbar() {
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search headphones, laptops, cameras…"
           aria-label="Search products"
-          className="w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm text-zinc-900 shadow-sm placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
+          className="field-dark py-2.5"
         />
         <button
           type="submit"
-          className="shrink-0 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+          className="btn-copper shrink-0 rounded-xl px-5 py-2.5 text-sm font-semibold"
         >
           Search
         </button>
@@ -122,7 +121,7 @@ export default function CatalogToolbar() {
           <button
             type="button"
             onClick={() => router.push(pathname, { scroll: false })}
-            className="rounded-lg px-3 py-2 text-sm font-medium text-indigo-600 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-zinc-800"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-copper-bright transition hover:bg-raised"
           >
             Clear filters
           </button>

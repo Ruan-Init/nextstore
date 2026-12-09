@@ -81,11 +81,16 @@ export default async function Home({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <section className="mb-8 rounded-2xl bg-indigo-600 px-6 py-10 text-white sm:px-10">
-        <h1 className="max-w-xl text-3xl font-bold leading-tight sm:text-4xl">
-          Quality electronics, honest prices.
+      <section className="hero-panel mb-10 rounded-3xl border border-line px-6 py-12 shadow-[0_20px_60px_rgb(0_0_0/0.45)] sm:px-12 sm:py-14">
+        <div
+          aria-hidden="true"
+          className="mb-5 h-px w-16 bg-gradient-to-r from-copper-bright to-transparent"
+        />
+        <h1 className="max-w-xl font-display text-4xl font-semibold leading-[1.08] tracking-tight text-cream sm:text-5xl">
+          Quality electronics,{" "}
+          <em className="text-copper-bright">honest</em> prices.
         </h1>
-        <p className="mt-3 max-w-xl text-indigo-100">
+        <p className="mt-4 max-w-xl leading-relaxed text-sand">
           Headphones, laptops, cameras and more — a demo store built to show
           off a modern Next.js storefront. Nothing here is for sale; every
           product is mock data.
@@ -96,17 +101,17 @@ export default async function Home({
         <CatalogToolbar />
       </Suspense>
 
-      <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400" aria-live="polite">
-        {products.length}{" "}
+      <p className="mb-5 text-sm text-sand" aria-live="polite">
+        <span className="font-semibold text-copper-bright">{products.length}</span>{" "}
         {products.length === 1 ? "product" : "products"} found
       </p>
 
       {products.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-zinc-300 px-6 py-16 text-center dark:border-zinc-700">
-          <p className="text-lg font-semibold text-zinc-900 dark:text-white">
+        <div className="rounded-2xl border border-dashed border-line bg-coal px-6 py-16 text-center">
+          <p className="font-display text-2xl font-semibold text-cream">
             No products match your filters
           </p>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-sand">
             Try a different search term or clear the filters to see the full
             catalog.
           </p>
