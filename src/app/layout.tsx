@@ -30,6 +30,21 @@ export const metadata: Metadata = {
     description:
       "A demo electronics store built with Next.js 16, TypeScript and Tailwind CSS.",
     type: "website",
+    images: [
+      {
+        url: "https://nextstore-rouge.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "NextStore — Quality Electronics",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NextStore — Quality Electronics",
+    description:
+      "A demo electronics store built with Next.js 16, TypeScript and Tailwind CSS.",
+    images: ["https://nextstore-rouge.vercel.app/og-image.png"],
   },
 };
 
